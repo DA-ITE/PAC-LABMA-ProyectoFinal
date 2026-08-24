@@ -1,0 +1,2414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proyecto final | Rediseño de una microexperiencia activa para una clase SISE</title>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <style>
+
+
+
+
+    :root{
+      --pink:#FF0050;
+      --pink-2:#FF3E78;
+      --pink-soft:#FFF0F5;
+      --dark:#171416;
+      --dark-2:#231F20;
+      --wine:#54152B;
+      --gray:#625B5E;
+      --light:#F8F6F7;
+      --border:#E9E1E4;
+      --white:#FFFFFF;
+      --success:#138A5B;
+    }
+
+    *{box-sizing:border-box}
+
+    html{scroll-behavior:smooth}
+
+    body{
+      margin:0;
+      background:#FFFFFF;
+      color:var(--dark-2);
+      font-family:Arial, Helvetica, sans-serif;
+      line-height:1.5;
+    }
+
+    button,input,textarea,select{font:inherit}
+
+    #sise-eval-aa1{
+      width:100%;
+      max-width:1400px;
+      margin:0 auto;
+      padding:0 0 46px;
+      overflow:hidden;
+      background:#FFFFFF;
+    }
+
+    .sise-container{
+      width:100%;
+      max-width:1180px;
+      margin:0 auto;
+      padding:0 24px;
+    }
+
+    .sise-hero{
+      position:relative;
+      overflow:hidden;
+      padding:64px 0 92px;
+      color:#FFFFFF;
+      background:
+        radial-gradient(circle at 90% 10%,rgba(255,0,80,.25),transparent 34%),
+        radial-gradient(circle at 8% 100%,rgba(115,22,54,.45),transparent 38%),
+        linear-gradient(125deg,#151314 0%,#241B1F 52%,#4A1026 100%);
+    }
+
+    .sise-hero:before{
+      content:"";
+      position:absolute;
+      width:420px;
+      height:420px;
+      right:-120px;
+      top:-170px;
+      border:2px solid rgba(255,255,255,.08);
+      border-radius:50%;
+    }
+
+    .sise-hero:after{
+      content:"";
+      position:absolute;
+      width:220px;
+      height:220px;
+      right:55px;
+      top:-55px;
+      border:1px solid rgba(255,0,80,.22);
+      border-radius:50%;
+    }
+
+    .sise-dot-pattern{
+      position:absolute;
+      left:24px;
+      top:22px;
+      width:105px;
+      height:75px;
+      opacity:.4;
+      background-image:radial-gradient(circle,#FF0050 1.6px,transparent 1.7px);
+      background-size:16px 16px;
+    }
+
+    .sise-hero-content{
+      position:relative;
+      z-index:2;
+      max-width:1000px;
+    }
+
+    .sise-eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      margin-bottom:18px;
+      padding:9px 15px;
+      border:1px solid rgba(255,255,255,.18);
+      border-radius:999px;
+      color:#FFFFFF;
+      background:rgba(255,255,255,.06);
+      font-size:13px;
+      font-weight:800;
+      letter-spacing:1.1px;
+      text-transform:uppercase;
+    }
+
+    .sise-eyebrow-dot{
+      width:9px;
+      height:9px;
+      border-radius:50%;
+      background:var(--pink);
+      box-shadow:0 0 0 5px rgba(255,0,80,.14);
+    }
+
+    .sise-hero h1{
+      max-width:1050px;
+      margin:0 0 20px;
+      color:#FFFFFF;
+      font-size:clamp(38px,5.5vw,64px);
+      line-height:1.06;
+      font-weight:900;
+      letter-spacing:-1.8px;
+    }
+
+    .sise-hero h1 span{color:var(--pink)}
+
+    .sise-hero p{
+      max-width:920px;
+      margin:0;
+      color:rgba(255,255,255,.84);
+      font-size:19px;
+      line-height:1.65;
+    }
+
+    .sise-progress-wrap{
+      position:relative;
+      z-index:4;
+      max-width:1180px;
+      margin:-42px auto 34px;
+      padding:0 24px;
+    }
+
+    .sise-progress-card{
+      padding:24px 26px;
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:17px;
+      color:#FFFFFF;
+      background:
+        radial-gradient(circle at 96% 10%,rgba(255,0,80,.22),transparent 38%),
+        linear-gradient(135deg,#211D1F,#331421);
+      box-shadow:0 16px 38px rgba(35,31,32,.2);
+    }
+
+    .sise-progress-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:20px;
+      margin-bottom:12px;
+    }
+
+    .sise-progress-label{
+      font-size:14px;
+      font-weight:800;
+      letter-spacing:.5px;
+    }
+
+    .sise-progress-step{
+      color:#FF91B2;
+      font-size:13px;
+      font-weight:800;
+    }
+
+    .sise-progress-track{
+      height:10px;
+      overflow:hidden;
+      border-radius:999px;
+      background:rgba(255,255,255,.15);
+    }
+
+    .sise-progress-fill{
+      width:20%;
+      height:100%;
+      border-radius:999px;
+      background:linear-gradient(90deg,var(--pink),#FF8EB1);
+      transition:width .35s ease;
+    }
+
+    .sise-panel{
+      display:none;
+      animation:siseFade .3s ease;
+    }
+
+    .sise-panel.active{display:block}
+
+    @keyframes siseFade{
+      from{opacity:0;transform:translateY(8px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+
+    .sise-card{
+      margin-bottom:28px;
+      overflow:hidden;
+      border:1px solid var(--border);
+      border-radius:18px;
+      background:#FFFFFF;
+      box-shadow:0 14px 34px rgba(35,31,32,.08);
+    }
+
+    .sise-card-header{
+      position:relative;
+      overflow:hidden;
+      padding:29px 32px;
+      color:#FFFFFF;
+      background:
+        radial-gradient(circle at 95% 0,rgba(255,0,80,.23),transparent 37%),
+        linear-gradient(130deg,#211D1F 0%,#421123 100%);
+    }
+
+    .sise-card-header:after{
+      content:"";
+      position:absolute;
+      width:145px;
+      height:145px;
+      right:-42px;
+      top:-68px;
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:50%;
+    }
+
+    .sise-step-badge{
+      position:relative;
+      z-index:2;
+      display:inline-block;
+      margin-bottom:10px;
+      padding:7px 13px;
+      border-radius:999px;
+      color:#FFFFFF;
+      background:var(--pink);
+      font-size:12px;
+      font-weight:900;
+      letter-spacing:1px;
+    }
+
+    .sise-card-header h2{
+      position:relative;
+      z-index:2;
+      margin:0;
+      color:#FFFFFF;
+      font-size:30px;
+      line-height:1.25;
+    }
+
+    .sise-card-body{padding:30px 32px 34px}
+
+    .sise-intro-box{
+      margin-bottom:24px;
+      padding:22px 24px;
+      border-left:6px solid var(--pink);
+      border-radius:0 14px 14px 0;
+      background:linear-gradient(90deg,#FFF0F5,#FFF9FB);
+    }
+
+    .sise-intro-box p{
+      margin:0;
+      color:#433B3E;
+      font-size:16px;
+      line-height:1.65;
+    }
+
+    .sise-section-title{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin:28px 0 14px;
+      color:#231F20;
+      font-size:22px;
+      line-height:1.25;
+    }
+
+    .sise-section-title:first-child{margin-top:0}
+
+    .sise-title-number{
+      display:inline-flex;
+      flex:0 0 auto;
+      align-items:center;
+      justify-content:center;
+      width:36px;
+      height:36px;
+      border-radius:50%;
+      color:#FFFFFF;
+      background:var(--pink);
+      font-size:14px;
+      box-shadow:0 0 0 6px rgba(255,0,80,.08);
+    }
+
+    .sise-grid-3{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:16px;
+    }
+
+    .sise-info-card{
+      padding:20px;
+      border:1px solid #EFE4E8;
+      border-radius:14px;
+      background:#FFFFFF;
+      box-shadow:0 7px 18px rgba(35,31,32,.05);
+    }
+
+    .sise-info-card strong{
+      display:block;
+      margin-bottom:8px;
+      color:var(--pink);
+      font-size:17px;
+    }
+
+    .sise-info-card p{
+      margin:0;
+      color:#5F575A;
+      font-size:14px;
+      line-height:1.55;
+    }
+
+    .sise-form-grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:16px;
+    }
+
+    .sise-field{margin-bottom:18px}
+
+    .sise-field.full{grid-column:1 / -1}
+
+    .sise-field label{
+      display:block;
+      margin-bottom:8px;
+      color:#30282C;
+      font-size:14px;
+      font-weight:800;
+    }
+
+    .sise-required{color:var(--pink)}
+
+    .sise-field input,
+    .sise-field textarea,
+    .sise-field select{
+      width:100%;
+      border:1px solid #DCCFD4;
+      border-radius:10px;
+      background:#FFFFFF;
+      color:#2F292B;
+      outline:none;
+      transition:border-color .2s ease,box-shadow .2s ease;
+    }
+
+    .sise-field input,
+    .sise-field select{
+      min-height:48px;
+      padding:11px 13px;
+    }
+
+    .sise-field textarea{
+      min-height:118px;
+      padding:13px;
+      resize:vertical;
+      line-height:1.55;
+    }
+
+    .sise-field textarea.compact{min-height:92px}
+
+    .sise-field input:focus,
+    .sise-field textarea:focus,
+    .sise-field select:focus{
+      border-color:var(--pink);
+      box-shadow:0 0 0 4px rgba(255,0,80,.09);
+    }
+
+    .sise-case-box{
+      margin-bottom:26px;
+      padding:24px 25px;
+      border:1px solid #E6DDE0;
+      border-left:7px solid var(--pink);
+      border-radius:14px;
+      background:#FAF8F9;
+    }
+
+    .sise-case-box h3{
+      margin:0 0 12px;
+      color:#231F20;
+      font-size:23px;
+    }
+
+    .sise-case-box p{
+      margin:0;
+      color:#554E51;
+      font-size:16px;
+      line-height:1.68;
+    }
+
+    .sise-preview{
+      margin:18px 0 26px;
+      padding:20px 22px;
+      border:1px solid #F0DDE4;
+      border-radius:14px;
+      background:linear-gradient(135deg,#FFF7FA,#FFFFFF);
+    }
+
+    .sise-preview h4{
+      margin:0 0 10px;
+      color:#231F20;
+      font-size:18px;
+    }
+
+    .sise-preview p{
+      margin:0;
+      color:#554E51;
+      font-size:14px;
+      line-height:1.65;
+      white-space:pre-line;
+    }
+
+    .sise-tip-box{
+      margin:12px 0 18px;
+      padding:14px 16px;
+      border:1px solid #F3D5E0;
+      border-radius:10px;
+      color:#55484D;
+      background:#FFF5F8;
+      font-size:13.5px;
+      line-height:1.55;
+    }
+
+    .sise-source-choice{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:12px;
+      margin:16px 0 20px;
+    }
+
+    .sise-source-option{
+      position:relative;
+      padding:18px;
+      border:1px solid #E5DCE0;
+      border-radius:13px;
+      background:#FFFFFF;
+      cursor:pointer;
+      transition:.2s ease;
+    }
+
+    .sise-source-option:hover{
+      border-color:var(--pink);
+      transform:translateY(-1px);
+    }
+
+    .sise-source-option input{
+      position:absolute;
+      opacity:0;
+      pointer-events:none;
+    }
+
+    .sise-source-option.active{
+      border:2px solid var(--pink);
+      background:#FFF7FA;
+      box-shadow:0 0 0 4px rgba(255,0,80,.06);
+    }
+
+    .sise-source-option strong{
+      display:block;
+      margin-bottom:6px;
+      color:#231F20;
+      font-size:16px;
+    }
+
+    .sise-source-option span{
+      display:block;
+      color:#655D60;
+      font-size:13px;
+      line-height:1.5;
+    }
+
+    .sise-case-data{
+      display:none;
+      margin:16px 0 22px;
+      overflow:hidden;
+      border:1px solid #E8DEE2;
+      border-radius:14px;
+      background:#FFFFFF;
+    }
+
+    .sise-case-data.show{display:block}
+
+    .sise-case-data-head{
+      padding:16px 18px;
+      color:#FFFFFF;
+      background:linear-gradient(135deg,#231F20,#481326);
+    }
+
+    .sise-case-data-head strong{
+      display:block;
+      font-size:16px;
+    }
+
+    .sise-case-data-head span{
+      display:block;
+      margin-top:3px;
+      color:#F7D4E0;
+      font-size:12px;
+    }
+
+    .sise-case-data-body{
+      padding:18px 20px;
+      color:#514A4C;
+      font-size:14px;
+      line-height:1.65;
+    }
+
+    .sise-case-data-body p{margin:0 0 10px}
+    .sise-case-data-body p:last-child{margin-bottom:0}
+
+    .sise-warning{
+      margin-top:18px;
+      padding:15px 17px;
+      border:1px solid #F3D5E0;
+      border-radius:10px;
+      color:#5A3D47;
+      background:#FFF5F8;
+      font-size:13.5px;
+      line-height:1.55;
+    }
+
+    .sise-coherence-grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:12px;
+      margin:16px 0 24px;
+    }
+
+    .sise-coherence{
+      display:flex;
+      align-items:flex-start;
+      gap:10px;
+      padding:15px;
+      border:1px solid #E7DDE1;
+      border-radius:11px;
+      background:#FFFFFF;
+      color:#4E4749;
+      font-size:13.5px;
+      line-height:1.5;
+      cursor:pointer;
+    }
+
+    .sise-coherence input{
+      margin-top:3px;
+      accent-color:var(--pink);
+    }
+
+    .sise-note{
+      margin-top:18px;
+      padding:16px 18px;
+      border:1px solid #F3D5E0;
+      border-radius:10px;
+      background:#FFF5F8;
+      color:#55484D;
+      font-size:14px;
+      line-height:1.55;
+    }
+
+    .sise-error{
+      display:none;
+      margin:0 0 18px;
+      padding:14px 16px;
+      border-left:5px solid var(--pink);
+      border-radius:0 9px 9px 0;
+      color:#6A1734;
+      background:#FFF0F5;
+      font-size:14px;
+      font-weight:700;
+    }
+
+    .sise-error.show{display:block}
+
+    .sise-actions{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:14px;
+      margin-top:26px;
+    }
+
+    .sise-btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:50px;
+      padding:13px 24px;
+      border:0;
+      border-radius:10px;
+      cursor:pointer;
+      text-decoration:none;
+      font-size:15px;
+      font-weight:900;
+      transition:transform .2s ease,box-shadow .2s ease,background .2s ease;
+    }
+
+    .sise-btn:hover{transform:translateY(-2px)}
+
+    .sise-btn-primary{
+      color:#FFFFFF;
+      background:linear-gradient(135deg,#FF0050,#E00046);
+      box-shadow:0 11px 24px rgba(255,0,80,.22);
+    }
+
+    .sise-btn-primary:hover{box-shadow:0 14px 28px rgba(255,0,80,.3)}
+
+    .sise-btn-secondary{
+      color:#231F20;
+      border:1px solid #D9CDD1;
+      background:#FFFFFF;
+    }
+
+    .sise-btn-download{
+      min-width:260px;
+      color:#FFFFFF;
+      background:linear-gradient(135deg,#138A5B,#0B6843);
+      box-shadow:0 11px 24px rgba(19,138,91,.2);
+    }
+
+    .sise-btn:disabled{
+      opacity:.45;
+      cursor:not-allowed;
+      transform:none;
+      box-shadow:none;
+    }
+
+    .sise-complete{
+      padding:34px;
+      border-radius:17px;
+      text-align:center;
+      color:#FFFFFF;
+      background:
+        radial-gradient(circle at 15% 90%,rgba(255,0,80,.16),transparent 35%),
+        radial-gradient(circle at 90% 10%,rgba(255,0,80,.24),transparent 35%),
+        linear-gradient(135deg,#171416,#4A1026);
+    }
+
+    .sise-complete-icon{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      width:74px;
+      height:74px;
+      margin:0 auto 20px;
+      border-radius:50%;
+      color:#FFFFFF;
+      background:var(--pink);
+      font-size:32px;
+      font-weight:900;
+      box-shadow:0 0 0 9px rgba(255,0,80,.14);
+    }
+
+    .sise-complete h2{
+      margin:0 0 12px;
+      color:#FFFFFF;
+      font-size:31px;
+    }
+
+    .sise-complete p{
+      max-width:820px;
+      margin:0 auto 24px;
+      color:rgba(255,255,255,.82);
+      font-size:16px;
+      line-height:1.65;
+    }
+
+    .sise-upload-alert{
+      display:none;
+      max-width:850px;
+      margin:22px auto 0;
+      padding:17px 18px;
+      border:1px solid rgba(255,255,255,.2);
+      border-radius:11px;
+      color:#FFFFFF;
+      background:rgba(255,255,255,.1);
+      font-size:15px;
+      line-height:1.55;
+    }
+
+    .sise-upload-alert.show{display:block}
+
+    .sise-next-activity-wrap{
+      display:none;
+      justify-content:center;
+      margin-top:18px;
+    }
+
+    .sise-next-activity-wrap.show{display:flex}
+
+    @media screen and (max-width:850px){
+      .sise-grid-3,
+      .sise-form-grid,
+      .sise-coherence-grid,
+      .sise-source-choice{
+        grid-template-columns:1fr;
+      }
+
+      .sise-field.full{grid-column:auto}
+    }
+
+    @media screen and (max-width:600px){
+      .sise-container,
+      .sise-progress-wrap{
+        padding-left:16px;
+        padding-right:16px;
+      }
+
+      .sise-hero{padding:46px 0 74px}
+      .sise-hero h1{font-size:37px;letter-spacing:-1px}
+      .sise-hero p{font-size:17px}
+      .sise-card-header,
+      .sise-card-body{padding:24px 20px}
+      .sise-card-header h2{font-size:25px}
+      .sise-actions{flex-direction:column-reverse}
+      .sise-btn{width:100%}
+      .sise-complete{padding:30px 20px}
+    }
+  
+  
+
+    /* =========================================================
+       AJUSTE DE TEXTO LARGO EN CANVAS
+       Evita desbordes cuando el participante escribe cadenas
+       extensas o textos sin espacios.
+    ========================================================= */
+
+    .sise-form-grid,
+    .sise-grid-3,
+    .sise-coherence-grid,
+    .sise-source-choice{
+      min-width:0;
+    }
+
+    .sise-form-grid > *,
+    .sise-grid-3 > *,
+    .sise-coherence-grid > *,
+    .sise-source-choice > *{
+      min-width:0;
+    }
+
+    .sise-preview,
+    .sise-preview p,
+    .sise-case-data-body,
+    .sise-case-data-body p,
+    .sise-info-card,
+    .sise-info-card p,
+    .sise-intro-box,
+    .sise-intro-box p,
+    .sise-tip-box,
+    .sise-note,
+    .sise-warning,
+    .sise-error,
+    .sise-upload-alert{
+      max-width:100%;
+      min-width:0;
+      overflow-wrap:anywhere;
+      word-break:break-word;
+    }
+
+    .sise-preview p{
+      white-space:pre-wrap;
+    }
+
+    .sise-field input,
+    .sise-field textarea,
+    .sise-field select{
+      max-width:100%;
+      min-width:0;
+      overflow-wrap:anywhere;
+      word-break:break-word;
+    }
+
+  
+  
+  
+  </style>
+</head>
+
+<body>
+
+<div id="sise-eval-aa1">
+
+  <header class="sise-hero">
+    <div class="sise-dot-pattern"></div>
+
+    <div class="sise-container">
+      <div class="sise-hero-content">
+
+        <div class="sise-eyebrow">
+          <span class="sise-eyebrow-dot"></span>
+          PROYECTO FINAL · 40%
+        </div>
+
+        <h1>Rediseño de una <span>microexperiencia activa para una clase SISE</span></h1>
+
+        <p>
+          Integra las evidencias desarrolladas en los dos módulos y convierte lo aprendido en una microexperiencia transferible de 30 a 40 minutos. Tu propuesta debe articular necesidad, resultado, metodología, interacción, herramienta, evidencia y feedback en una sola experiencia coherente.
+        </p>
+
+      </div>
+    </div>
+  </header>
+
+
+  <div class="sise-progress-wrap">
+    <div class="sise-progress-card">
+
+      <div class="sise-progress-top">
+        <span class="sise-progress-label">Progreso del proyecto final</span>
+        <span class="sise-progress-step" id="progressLabel">Paso 1 de 5</span>
+      </div>
+
+      <div class="sise-progress-track">
+        <div class="sise-progress-fill" id="progressFill"></div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <main class="sise-container">
+
+    <!-- ===================================================== -->
+    <!-- PASO 1 -->
+    <!-- ===================================================== -->
+
+    <section class="sise-panel active" data-step="1">
+
+      <div class="sise-card">
+
+        <div class="sise-card-header">
+          <span class="sise-step-badge">PASO 01</span>
+          <h2>Integra lo trabajado en el curso</h2>
+        </div>
+
+        <div class="sise-card-body">
+
+          <div class="sise-intro-box">
+            <p>
+              <strong>Propósito:</strong> Diseñarás una microexperiencia activa para una clase SISE integrando los cuatro temas del curso: <strong>ABP, aprendizaje colaborativo, Design Thinking y Flipped Learning</strong>. Utiliza tu AA1, tu AA2 y las actividades prácticas como insumos; no necesitas reconstruirlas desde cero.
+            </p>
+          </div>
+
+
+          <h3 class="sise-section-title">
+            <span class="sise-title-number">01</span>
+            ¿Qué debes lograr?
+          </h3>
+
+          <div class="sise-grid-3">
+
+            <div class="sise-info-card">
+              <strong>Una sola experiencia</strong>
+              <p>No presentes cuatro metodologías separadas. Cada decisión debe cumplir una función dentro de una secuencia integrada.</p>
+            </div>
+
+            <div class="sise-info-card">
+              <strong>30 a 40 minutos</strong>
+              <p>La propuesta debe ser viable para una clase real y mostrar claramente qué ocurre antes, durante y al cierre.</p>
+            </div>
+
+            <div class="sise-info-card">
+              <strong>Trazabilidad visible</strong>
+              <p>El PDF mostrará la relación Necesidad → resultado → metodología → interacción → herramienta → evidencia → feedback.</p>
+            </div>
+
+          </div>
+
+
+          <h3 class="sise-section-title">
+            <span class="sise-title-number">02</span>
+            Datos del participante
+          </h3>
+
+          <div class="sise-error" id="identityError">
+            Completa nombres, apellidos, correo y curso antes de continuar.
+          </div>
+
+          <div class="sise-form-grid">
+
+            <div class="sise-field">
+              <label for="nombres">Nombres <span class="sise-required">*</span></label>
+              <input id="nombres" type="text" autocomplete="given-name" placeholder="Escribe tus nombres">
+            </div>
+
+            <div class="sise-field">
+              <label for="apellidos">Apellidos <span class="sise-required">*</span></label>
+              <input id="apellidos" type="text" autocomplete="family-name" placeholder="Escribe tus apellidos">
+            </div>
+
+            <div class="sise-field full">
+              <label for="correo">Correo electrónico <span class="sise-required">*</span></label>
+              <input id="correo" type="email" autocomplete="email" placeholder="nombre@correo.com">
+            </div>
+
+            <div class="sise-field full">
+              <label for="curso">Curso o asignatura <span class="sise-required">*</span></label>
+              <input id="curso" type="text" placeholder="Ej. Ventas y negociación">
+            </div>
+
+          </div>
+
+          <div class="sise-note">
+            Tus datos y todas las decisiones del proyecto se incluirán automáticamente en el PDF descargable.
+          </div>
+
+          <div class="sise-actions">
+            <span></span>
+
+            <button
+              class="sise-btn sise-btn-primary"
+              id="nextBtn1"
+              type="button"
+              onclick="nextStep()"
+              disabled>
+              Siguiente →
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- ===================================================== -->
+    <!-- PASO 2 -->
+    <!-- ===================================================== -->
+
+    <section class="sise-panel" data-step="2">
+
+      <div class="sise-card">
+
+        <div class="sise-card-header">
+          <span class="sise-step-badge">PASO 02</span>
+          <h2>Define la necesidad y el resultado</h2>
+        </div>
+
+        <div class="sise-card-body">
+
+          <div class="sise-error" id="diagnosisError">
+            Completa el punto de partida de la microexperiencia antes de continuar.
+          </div>
+
+          <div class="sise-case-box">
+            <h3>Trabaja con una experiencia real de tu clase</h3>
+            <p>
+              Recupera el diagnóstico que construiste en el Módulo 2 y sintetiza solo lo esencial. El objetivo es tener una base clara para diseñar, no volver a desarrollar toda la actividad de Design Thinking.
+            </p>
+          </div>
+
+
+          <div class="sise-form-grid">
+
+            <div class="sise-field full">
+              <label for="segmento">
+                Segmento o situación de clase que rediseñarás <span class="sise-required">*</span>
+              </label>
+              <textarea id="segmento" placeholder="Describe brevemente el momento real de clase que convertirás en una microexperiencia activa."></textarea>
+            </div>
+
+            <div class="sise-field">
+              <label for="duracion">
+                Duración total prevista <span class="sise-required">*</span>
+              </label>
+              <input id="duracion" type="text" placeholder="Ej. 35 minutos">
+            </div>
+
+            <div class="sise-field">
+              <label for="modalidad">
+                Modalidad <span class="sise-required">*</span>
+              </label>
+              <select id="modalidad">
+                <option value="">Selecciona una opción</option>
+                <option>Virtual síncrona</option>
+                <option>Virtual asíncrona</option>
+                <option>Presencial con apoyo digital</option>
+                <option>Híbrida</option>
+                <option>Otra</option>
+              </select>
+            </div>
+
+            <div class="sise-field full">
+              <label for="necesidad">
+                Necesidad o barrera prioritaria del estudiante <span class="sise-required">*</span>
+              </label>
+              <textarea class="compact" id="necesidad" placeholder="Sintetiza la necesidad o barrera principal que identificaste mediante Design Thinking."></textarea>
+            </div>
+
+            <div class="sise-field full">
+              <label for="insight">
+                Insight que orienta el rediseño <span class="sise-required">*</span>
+              </label>
+              <textarea class="compact" id="insight" placeholder="Expresa en una idea clara qué comprendiste sobre la experiencia del estudiante y qué debe cambiar."></textarea>
+            </div>
+
+            <div class="sise-field full">
+              <label for="resultado">
+                Resultado o desempeño observable <span class="sise-required">*</span>
+              </label>
+              <textarea class="compact" id="resultado" placeholder="¿Qué debe ser capaz de hacer el estudiante al finalizar la microexperiencia?"></textarea>
+            </div>
+
+          </div>
+
+
+          <div class="sise-tip-box">
+            <strong>Pregunta de control:</strong> Si puedes observar el resultado en una decisión, producto, explicación o actuación concreta, tienes una base adecuada para diseñar la experiencia.
+          </div>
+
+
+          <div class="sise-actions">
+
+            <button
+              class="sise-btn sise-btn-secondary"
+              type="button"
+              onclick="prevStep()">
+              ← Regresar
+            </button>
+
+            <button
+              class="sise-btn sise-btn-primary"
+              id="nextBtn2"
+              type="button"
+              onclick="nextStep()"
+              disabled>
+              Siguiente →
+            </button>
+
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- ===================================================== -->
+    <!-- PASO 3 -->
+    <!-- ===================================================== -->
+
+    <section class="sise-panel" data-step="3">
+
+      <div class="sise-card">
+
+        <div class="sise-card-header">
+          <span class="sise-step-badge">PASO 03</span>
+          <h2>Construye el núcleo activo de la experiencia</h2>
+        </div>
+
+        <div class="sise-card-body">
+
+          <div class="sise-error" id="designError">
+            Completa la preparación Flipped, el reto ABP y la interacción colaborativa antes de continuar.
+          </div>
+
+
+          <div class="sise-intro-box">
+            <p>
+              Integra ahora los cuatro temas sin repetir actividades anteriores. La preparación Flipped debe alimentar el reto; el reto ABP debe exigir una decisión; y la colaboración debe ser necesaria para construir la evidencia.
+            </p>
+          </div>
+
+
+          <h3 class="sise-section-title">
+            <span class="sise-title-number">01</span>
+            Preparación y activación · Flipped Learning
+          </h3>
+
+
+          <div class="sise-form-grid">
+
+            <div class="sise-field full">
+              <label for="microcontenido">
+                Microcontenido previo y acción autónoma <span class="sise-required">*</span>
+              </label>
+              <textarea id="microcontenido" placeholder="Indica qué recurso breve revisará el estudiante antes y qué acción concreta realizará con él."></textarea>
+            </div>
+
+            <div class="sise-field full">
+              <label for="recuperacion">
+                Recuperación al iniciar <span class="sise-required">*</span>
+              </label>
+              <textarea class="compact" id="recuperacion" placeholder="¿Cómo recuperarás lo preparado mediante una pregunta, caso breve o decisión inicial?"></textarea>
+            </div>
+
+          </div>
+
+
+          <h3 class="sise-section-title">
+            <span class="sise-title-number">02</span>
+            Reto auténtico · ABP
+          </h3>
+
+
+          <div class="sise-form-grid">
+
+            <div class="sise-field full">
+              <label for="reto">
+                Situación problemática o reto auténtico <span class="sise-required">*</span>
+              </label>
+              <textarea id="reto" placeholder="Describe la situación profesional que obligará al estudiante a analizar información y tomar una decisión."></textarea>
+            </div>
+
+            <div class="sise-field full">
+              <label for="decision">
+                Decisión o producto esperado <span class="sise-required">*</span>
+              </label>
+              <textarea class="compact" id="decision" placeholder="¿Qué deberá decidir, proponer o construir el estudiante como respuesta al reto?"></textarea>
+            </div>
+
+          </div>
+
+
+          <h3 class="sise-section-title">
+            <span class="sise-title-number">03</span>
+            Interacción con propósito · Aprendizaje colaborativo
+          </h3>
+
+
+          <div class="sise-form-grid">
+
+            <div class="sise-field full">
+              <label for="propositoColab">
+                Propósito compartido <span class="sise-required">*</span>
+              </label>
+              <textarea class="compact" id="propositoColab" placeholder="¿Qué deben lograr juntos y por qué la colaboración aporta valor a la resolución del reto?"></textarea>
+            </div>
+
+            <div class="sise-field full">
+              <label for="rolesInterdependencia">
+                Responsabilidades e interdependencia <span class="sise-required">*</span>
+              </label>
+              <textarea id="rolesInterdependencia" placeholder="Define responsabilidades y explica cómo los aportes se complementarán para construir una respuesta común."></textarea>
+            </div>
+
+            <div class="sise-field">
+              <label for="productoColab">
+                Producto colaborativo <span class="sise-required">*</span>
+              </label>
+              <textarea class="compact" id="productoColab" placeholder="Ej. Recomendación común, propuesta, mapa de decisión, solución argumentada."></textarea>
+            </div>
+
+            <div class="sise-field">
+              <label for="tiempoColab">
+                Tiempo e instrucción clave <span class="sise-required">*</span>
+              </label>
+              <textarea class="compact" id="tiempoColab" placeholder="Ej. 12 minutos. Todos deben poder justificar la decisión final del equipo."></textarea>
+            </div>
+
+          </div>
+
+
+          <div class="sise-tip-box">
+            <strong>Pregunta de control:</strong> Si el reto puede resolverse sin usar la preparación previa o si una sola persona puede hacer todo el trabajo, fortalece la integración entre Flipped, ABP y colaboración.
+          </div>
+
+
+          <div class="sise-actions">
+
+            <button
+              class="sise-btn sise-btn-secondary"
+              type="button"
+              onclick="prevStep()">
+              ← Regresar
+            </button>
+
+            <button
+              class="sise-btn sise-btn-primary"
+              id="nextBtn3"
+              type="button"
+              onclick="nextStep()"
+              disabled>
+              Siguiente →
+            </button>
+
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- ===================================================== -->
+    <!-- PASO 4 -->
+    <!-- ===================================================== -->
+
+    <section class="sise-panel" data-step="4">
+
+      <div class="sise-card">
+
+        <div class="sise-card-header">
+          <span class="sise-step-badge">PASO 04</span>
+          <h2>Cierra la secuencia y comprueba la trazabilidad</h2>
+        </div>
+
+        <div class="sise-card-body">
+
+          <div class="sise-error" id="managementError">
+            Completa la herramienta, la evidencia, el feedback, la transferencia, la distribución temporal, marca todos los criterios y responde la reflexión antes de finalizar.
+          </div>
+
+
+          <div class="sise-intro-box">
+            <p>
+              Define cómo observarás el aprendizaje y cómo cerrarás la experiencia. El PDF construirá automáticamente el mapa de trazabilidad a partir de tus respuestas para que no tengas que repetir información.
+            </p>
+          </div>
+
+
+          <h3 class="sise-section-title">
+            <span class="sise-title-number">01</span>
+            Herramienta, evidencia y mejora
+          </h3>
+
+
+          <div class="sise-form-grid">
+
+            <div class="sise-field full">
+              <label for="herramienta">
+                Herramienta o recurso digital y función pedagógica <span class="sise-required">*</span>
+              </label>
+              <textarea class="compact" id="herramienta" placeholder="Indica la herramienta y explica qué acción de aprendizaje facilita dentro de la experiencia."></textarea>
+            </div>
+
+            <div class="sise-field full">
+              <label for="evidencia">
+                Evidencia observable del aprendizaje <span class="sise-required">*</span>
+              </label>
+              <textarea class="compact" id="evidencia" placeholder="¿Qué producto, decisión, respuesta o actuación permitirá comprobar el resultado esperado?"></textarea>
+            </div>
+
+            <div class="sise-field full">
+              <label for="feedback">
+                Feedback y acción posterior <span class="sise-required">*</span>
+              </label>
+              <textarea id="feedback" placeholder="Explica qué retroalimentación recibirá el estudiante y qué deberá hacer inmediatamente después para mejorar su respuesta o producto."></textarea>
+            </div>
+
+            <div class="sise-field full">
+              <label for="transferencia">
+                Transferencia o cierre <span class="sise-required">*</span>
+              </label>
+              <textarea class="compact" id="transferencia" placeholder="¿Cómo aplicará el estudiante lo aprendido en una variación, nueva situación o decisión final?"></textarea>
+            </div>
+
+            <div class="sise-field full">
+              <label for="distribucionTiempo">
+                Distribución de los 30 a 40 minutos <span class="sise-required">*</span>
+              </label>
+              <textarea id="distribucionTiempo" placeholder="Ej. 5 min recuperación · 18 min reto colaborativo · 8 min socialización y feedback · 4 min transferencia."></textarea>
+            </div>
+
+          </div>
+
+
+          <h3 class="sise-section-title">
+            <span class="sise-title-number">02</span>
+            Prueba de coherencia
+          </h3>
+
+
+          <div class="sise-coherence-grid">
+
+            <label class="sise-coherence">
+              <input type="checkbox" class="coherence-check" value="La microexperiencia parte de una necesidad real del estudiante">
+              <span>La microexperiencia parte de una necesidad real del estudiante.</span>
+            </label>
+
+            <label class="sise-coherence">
+              <input type="checkbox" class="coherence-check" value="El resultado describe un desempeño observable">
+              <span>El resultado describe un desempeño observable.</span>
+            </label>
+
+            <label class="sise-coherence">
+              <input type="checkbox" class="coherence-check" value="La preparación Flipped aporta información necesaria para actuar durante la experiencia">
+              <span>La preparación Flipped aporta información necesaria para actuar durante la experiencia.</span>
+            </label>
+
+            <label class="sise-coherence">
+              <input type="checkbox" class="coherence-check" value="El reto ABP exige analizar y tomar una decisión">
+              <span>El reto ABP exige analizar y tomar una decisión.</span>
+            </label>
+
+            <label class="sise-coherence">
+              <input type="checkbox" class="coherence-check" value="La colaboración tiene propósito, responsabilidades, interdependencia y producto común">
+              <span>La colaboración tiene propósito, responsabilidades, interdependencia y producto común.</span>
+            </label>
+
+            <label class="sise-coherence">
+              <input type="checkbox" class="coherence-check" value="La herramienta fue seleccionada por su función pedagógica">
+              <span>La herramienta fue seleccionada por su función pedagógica.</span>
+            </label>
+
+            <label class="sise-coherence">
+              <input type="checkbox" class="coherence-check" value="La evidencia permite comprobar el resultado esperado">
+              <span>La evidencia permite comprobar el resultado esperado.</span>
+            </label>
+
+            <label class="sise-coherence">
+              <input type="checkbox" class="coherence-check" value="El feedback orienta una acción posterior concreta">
+              <span>El feedback orienta una acción posterior concreta.</span>
+            </label>
+
+            <label class="sise-coherence">
+              <input type="checkbox" class="coherence-check" value="La transferencia exige utilizar lo aprendido en una situación diferente">
+              <span>La transferencia exige utilizar lo aprendido en una situación diferente.</span>
+            </label>
+
+            <label class="sise-coherence">
+              <input type="checkbox" class="coherence-check" value="La experiencia completa puede desarrollarse en 30 a 40 minutos">
+              <span>La experiencia completa puede desarrollarse en 30 a 40 minutos.</span>
+            </label>
+
+          </div>
+
+
+          <h3 class="sise-section-title">
+            <span class="sise-title-number">03</span>
+            Reflexión final
+          </h3>
+
+
+          <div class="sise-field">
+
+            <label for="reflexion">
+              ¿Por qué esta microexperiencia genera una actuación más activa y transferible que el segmento original?
+              <span class="sise-required">*</span>
+            </label>
+
+            <textarea id="reflexion" placeholder="Explica brevemente cómo se integran necesidad, metodologías, interacción, herramienta, evidencia y feedback para transformar la experiencia del estudiante."></textarea>
+
+          </div>
+
+
+          <div class="sise-note">
+            Antes de finalizar, verifica que los cuatro temas aparezcan integrados de forma funcional y no como actividades independientes. La clave del proyecto es la coherencia de la experiencia completa.
+          </div>
+
+
+          <div class="sise-actions">
+
+            <button
+              class="sise-btn sise-btn-secondary"
+              type="button"
+              onclick="prevStep()">
+              ← Regresar
+            </button>
+
+            <button
+              class="sise-btn sise-btn-primary"
+              id="nextBtn4"
+              type="button"
+              onclick="nextStep()"
+              disabled>
+              Finalizar proyecto →
+            </button>
+
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- ===================================================== -->
+    <!-- PASO 5 -->
+    <!-- ===================================================== -->
+
+    <section class="sise-panel" data-step="5">
+
+      <div class="sise-complete">
+
+        <div class="sise-complete-icon">✓</div>
+
+        <h2>Proyecto final completado</h2>
+
+        <p>
+          Revisa que tu propuesta esté completa y descarga el PDF. El archivo integrará los cuatro temas del curso en una microexperiencia activa de 30 a 40 minutos y mostrará automáticamente la trazabilidad entre necesidad, resultado, metodología, interacción, herramienta, evidencia y feedback.
+        </p>
+
+        <button
+          class="sise-btn sise-btn-download"
+          type="button"
+          onclick="downloadPDF()">
+          Descargar proyecto final en PDF
+        </button>
+
+
+        <div
+          class="sise-upload-alert"
+          id="uploadAlert">
+          <strong>Importante:</strong> Este es el archivo que debes subir en esta misma sección de tarea para ser evaluado como proyecto final. Verifica que el PDF se haya descargado correctamente antes de realizar la entrega.
+        </div>
+
+
+        <div class="sise-actions">
+
+          <button
+            class="sise-btn sise-btn-secondary"
+            type="button"
+            onclick="prevStep()">
+            ← Revisar respuestas
+          </button>
+
+          <span></span>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</div>
+
+
+<script>
+(function(){
+  "use strict";
+
+  var currentStep = 1;
+  var totalSteps = 5;
+
+
+  function value(id){
+    var el=document.getElementById(id);
+    return el ? el.value.trim() : "";
+  }
+
+
+  function firstUpper(text){
+    text=(text||"").trim();
+
+    if(!text){
+      return "";
+    }
+
+    return text.charAt(0).toLocaleUpperCase("es-PE")+text.slice(1);
+  }
+
+
+  function setError(id,show){
+    var el=document.getElementById(id);
+
+    if(el){
+      el.classList.toggle("show",show);
+    }
+  }
+
+
+  function isValidEmail(email){
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+
+
+  function allCoherenceMarked(){
+    var checks=Array.from(document.querySelectorAll(".coherence-check"));
+
+    return checks.length>0 &&
+      checks.every(function(c){
+        return c.checked;
+      });
+  }
+
+
+  function coherenceValues(){
+    return Array.from(document.querySelectorAll(".coherence-check"))
+      .filter(function(c){
+        return c.checked;
+      })
+      .map(function(c){
+        return c.value;
+      });
+  }
+
+
+  function isStepComplete(step){
+
+    if(step===1){
+      return Boolean(
+        value("nombres") &&
+        value("apellidos") &&
+        value("correo") &&
+        isValidEmail(value("correo")) &&
+        value("curso")
+      );
+    }
+
+
+    if(step===2){
+      var ids=[
+        "segmento",
+        "duracion",
+        "modalidad",
+        "necesidad",
+        "insight",
+        "resultado"
+      ];
+
+      return ids.every(function(id){
+        return Boolean(value(id));
+      });
+    }
+
+
+    if(step===3){
+      var ids=[
+        "microcontenido",
+        "recuperacion",
+        "reto",
+        "decision",
+        "propositoColab",
+        "rolesInterdependencia",
+        "productoColab",
+        "tiempoColab"
+      ];
+
+      return ids.every(function(id){
+        return Boolean(value(id));
+      });
+    }
+
+
+    if(step===4){
+      var ids=[
+        "herramienta",
+        "evidencia",
+        "feedback",
+        "transferencia",
+        "distribucionTiempo"
+      ];
+
+      return Boolean(
+        ids.every(function(id){
+          return Boolean(value(id));
+        }) &&
+        allCoherenceMarked() &&
+        value("reflexion")
+      );
+    }
+
+
+    return true;
+  }
+
+
+  function updateStepButtonState(step){
+
+    var btn=document.getElementById("nextBtn"+step);
+
+    if(btn){
+      btn.disabled=!isStepComplete(step);
+    }
+  }
+
+
+  function updateAllStepButtons(){
+    [1,2,3,4].forEach(updateStepButtonState);
+  }
+
+
+  function validateStep(step){
+
+    if(step===1){
+
+      var ok=
+        value("nombres") &&
+        value("apellidos") &&
+        value("correo") &&
+        isValidEmail(value("correo")) &&
+        value("curso");
+
+      setError("identityError",!ok);
+
+      return Boolean(ok);
+    }
+
+
+    if(step===2){
+
+      var ids=[
+        "segmento",
+        "duracion",
+        "modalidad",
+        "necesidad",
+        "insight",
+        "resultado"
+      ];
+
+      var ok=ids.every(function(id){
+        return Boolean(value(id));
+      });
+
+      setError("diagnosisError",!ok);
+
+      return Boolean(ok);
+    }
+
+
+    if(step===3){
+
+      var ids=[
+        "microcontenido",
+        "recuperacion",
+        "reto",
+        "decision",
+        "propositoColab",
+        "rolesInterdependencia",
+        "productoColab",
+        "tiempoColab"
+      ];
+
+      var ok=ids.every(function(id){
+        return Boolean(value(id));
+      });
+
+      setError("designError",!ok);
+
+      return Boolean(ok);
+    }
+
+
+    if(step===4){
+
+      var ids=[
+        "herramienta",
+        "evidencia",
+        "feedback",
+        "transferencia",
+        "distribucionTiempo"
+      ];
+
+      var ok=
+        ids.every(function(id){
+          return Boolean(value(id));
+        }) &&
+        allCoherenceMarked() &&
+        value("reflexion");
+
+      setError("managementError",!ok);
+
+      return Boolean(ok);
+    }
+
+
+    return true;
+  }
+
+
+  function showStep(step){
+
+    currentStep=Math.max(
+      1,
+      Math.min(totalSteps,step)
+    );
+
+
+    document.querySelectorAll(".sise-panel")
+      .forEach(function(panel){
+
+        panel.classList.toggle(
+          "active",
+          Number(panel.getAttribute("data-step"))===currentStep
+        );
+
+      });
+
+
+    document.getElementById("progressLabel").textContent=
+      "Paso "+currentStep+" de "+totalSteps;
+
+
+    document.getElementById("progressFill").style.width=
+      ((currentStep/totalSteps)*100)+"%";
+
+
+    updateStepButtonState(currentStep);
+
+
+    setTimeout(function(){
+
+      var p=document.querySelector(".sise-progress-card");
+
+      if(p){
+        p.scrollIntoView({
+          behavior:"smooth",
+          block:"start"
+        });
+      }
+
+    },60);
+  }
+
+
+  window.nextStep=function(){
+
+    if(!validateStep(currentStep)){
+      return;
+    }
+
+    showStep(currentStep+1);
+  };
+
+
+  window.prevStep=function(){
+    showStep(currentStep-1);
+  };
+
+
+  function pdfAddHeader(doc,title,subtitle){
+
+    doc.setFillColor(35,31,32);
+    doc.rect(0,0,210,30,"F");
+
+    doc.setTextColor(255,255,255);
+    doc.setFont("helvetica","bold");
+    doc.setFontSize(18);
+    doc.text("SISE",15,13);
+
+    doc.setFontSize(11.5);
+    doc.text(title,45,12);
+
+    doc.setFont("helvetica","normal");
+    doc.setFontSize(8.8);
+    doc.setTextColor(255,178,201);
+    doc.text(subtitle,45,19);
+
+    doc.setDrawColor(255,0,80);
+    doc.setLineWidth(1.5);
+    doc.line(15,33,195,33);
+  }
+
+
+  function pdfAddFooter(doc,pageNumber){
+
+    doc.setDrawColor(230,220,224);
+    doc.setLineWidth(.3);
+    doc.line(15,282,195,282);
+
+    doc.setFont("helvetica","normal");
+    doc.setFontSize(8);
+    doc.setTextColor(110,100,104);
+
+    doc.text(
+      "Metodologías activas · Proyecto final",
+      15,
+      287
+    );
+
+    doc.text(
+      "Página "+pageNumber,
+      195,
+      287,
+      {align:"right"}
+    );
+  }
+
+
+  function ensureSpace(doc,y,needed,pageRef,title,subtitle){
+
+    if(y+needed>277){
+
+      pdfAddFooter(
+        doc,
+        pageRef.value
+      );
+
+      doc.addPage();
+
+      pageRef.value+=1;
+
+      pdfAddHeader(
+        doc,
+        title,
+        subtitle
+      );
+
+      return 43;
+    }
+
+    return y;
+  }
+
+
+  function addSectionTitle(doc,title,y){
+
+    doc.setFillColor(255,240,245);
+
+    doc.roundedRect(
+      15,
+      y-5,
+      180,
+      11,
+      2,
+      2,
+      "F"
+    );
+
+    doc.setTextColor(255,0,80);
+    doc.setFont("helvetica","bold");
+    doc.setFontSize(11);
+
+    doc.text(
+      title,
+      19,
+      y+2
+    );
+
+    return y+12;
+  }
+
+
+  function addQuestionAnswer(doc,question,answer,y,pageRef,title,subtitle){
+
+    y=ensureSpace(
+      doc,
+      y,
+      30,
+      pageRef,
+      title,
+      subtitle
+    );
+
+    doc.setFont("helvetica","bold");
+    doc.setFontSize(9.5);
+    doc.setTextColor(35,31,32);
+
+    var qLines=doc.splitTextToSize(
+      question,
+      180
+    );
+
+    doc.text(
+      qLines,
+      15,
+      y
+    );
+
+    y+=qLines.length*4.5+2;
+
+    doc.setFillColor(250,248,249);
+    doc.setDrawColor(232,223,226);
+
+    var answerLines=doc.splitTextToSize(
+      firstUpper(answer||"Sin respuesta"),
+      170
+    );
+
+    var boxHeight=Math.max(
+      18,
+      answerLines.length*4.5+9
+    );
+
+    y=ensureSpace(
+      doc,
+      y,
+      boxHeight+6,
+      pageRef,
+      title,
+      subtitle
+    );
+
+    doc.roundedRect(
+      15,
+      y,
+      180,
+      boxHeight,
+      2,
+      2,
+      "FD"
+    );
+
+    doc.setFont("helvetica","normal");
+    doc.setFontSize(9);
+    doc.setTextColor(85,78,81);
+
+    doc.text(
+      answerLines,
+      20,
+      y+7
+    );
+
+    return y+boxHeight+7;
+  }
+
+
+  function addCoherence(doc,items,y,pageRef,title,subtitle){
+
+    items.forEach(function(item){
+
+      y=ensureSpace(
+        doc,
+        y,
+        13,
+        pageRef,
+        title,
+        subtitle
+      );
+
+      doc.setFillColor(19,138,91);
+      doc.circle(19,y-1,2.3,"F");
+
+      doc.setTextColor(255,255,255);
+      doc.setFont("helvetica","bold");
+      doc.setFontSize(7);
+      doc.text("✓",19,y+1,{align:"center"});
+
+      doc.setTextColor(70,64,66);
+      doc.setFont("helvetica","normal");
+      doc.setFontSize(9);
+
+      var lines=doc.splitTextToSize(
+        item,
+        165
+      );
+
+      doc.text(
+        lines,
+        25,
+        y+1
+      );
+
+      y+=Math.max(
+        8,
+        lines.length*4.2+2
+      );
+    });
+
+    return y+3;
+  }
+
+
+  function addTraceability(doc,y,pageRef,title,subtitle){
+
+    var rows=[
+      ["Necesidad", value("necesidad")],
+      ["Resultado", value("resultado")],
+      ["Metodología", "Design Thinking + Flipped Learning + ABP + Aprendizaje colaborativo"],
+      ["Interacción", value("propositoColab")+" | "+value("rolesInterdependencia")],
+      ["Herramienta", value("herramienta")],
+      ["Evidencia", value("evidencia")],
+      ["Feedback", value("feedback")]
+    ];
+
+    rows.forEach(function(row){
+      y=addQuestionAnswer(
+        doc,
+        row[0],
+        row[1],
+        y,
+        pageRef,
+        title,
+        subtitle
+      );
+    });
+
+    return y;
+  }
+
+
+  function bindLiveValidation(){
+
+    var step1Ids=["nombres","apellidos","correo","curso"];
+
+    var step2Ids=[
+      "segmento",
+      "duracion",
+      "modalidad",
+      "necesidad",
+      "insight",
+      "resultado"
+    ];
+
+    var step3Ids=[
+      "microcontenido",
+      "recuperacion",
+      "reto",
+      "decision",
+      "propositoColab",
+      "rolesInterdependencia",
+      "productoColab",
+      "tiempoColab"
+    ];
+
+    var step4Ids=[
+      "herramienta",
+      "evidencia",
+      "feedback",
+      "transferencia",
+      "distribucionTiempo"
+    ];
+
+
+    step1Ids.forEach(function(id){
+      var el=document.getElementById(id);
+      if(el){
+        el.addEventListener("input",function(){ updateStepButtonState(1); });
+        el.addEventListener("change",function(){ updateStepButtonState(1); });
+      }
+    });
+
+
+    step2Ids.forEach(function(id){
+      var el=document.getElementById(id);
+      if(el){
+        el.addEventListener("input",function(){ updateStepButtonState(2); });
+        el.addEventListener("change",function(){ updateStepButtonState(2); });
+      }
+    });
+
+
+    step3Ids.forEach(function(id){
+      var el=document.getElementById(id);
+      if(el){
+        el.addEventListener("input",function(){ updateStepButtonState(3); });
+        el.addEventListener("change",function(){ updateStepButtonState(3); });
+      }
+    });
+
+
+    step4Ids.forEach(function(id){
+      var el=document.getElementById(id);
+      if(el){
+        el.addEventListener("input",function(){ updateStepButtonState(4); });
+        el.addEventListener("change",function(){ updateStepButtonState(4); });
+      }
+    });
+
+
+    document.querySelectorAll(".coherence-check")
+      .forEach(function(el){
+        el.addEventListener("change",function(){
+          updateStepButtonState(4);
+        });
+      });
+
+
+    var reflexion=document.getElementById("reflexion");
+
+    if(reflexion){
+      reflexion.addEventListener("input",function(){ updateStepButtonState(4); });
+      reflexion.addEventListener("change",function(){ updateStepButtonState(4); });
+    }
+
+
+    updateAllStepButtons();
+  }
+
+
+  bindLiveValidation();
+
+
+  window.downloadPDF=function(){
+
+    if(
+      !validateStep(1) ||
+      !validateStep(2) ||
+      !validateStep(3) ||
+      !validateStep(4)
+    ){
+      alert(
+        "Antes de descargar: Completa todos los datos, el punto de partida, la preparación Flipped, el reto ABP, la interacción colaborativa, la herramienta, la evidencia, el feedback, la transferencia, la revisión de coherencia y la reflexión final."
+      );
+
+      return;
+    }
+
+
+    if(
+      !window.jspdf ||
+      !window.jspdf.jsPDF
+    ){
+      alert(
+        "No fue posible cargar el generador de PDF. Verifica tu conexión a internet y vuelve a intentarlo."
+      );
+
+      return;
+    }
+
+
+    var jsPDF=window.jspdf.jsPDF;
+
+    var doc=new jsPDF({
+      unit:"mm",
+      format:"a4",
+      orientation:"portrait"
+    });
+
+
+    var title="REDISEÑO DE UNA MICROEXPERIENCIA ACTIVA";
+
+    var subtitle=
+      "Proyecto final · Clase SISE · 30 a 40 minutos";
+
+    var pageRef={value:1};
+
+
+    pdfAddHeader(
+      doc,
+      title,
+      subtitle
+    );
+
+
+    var y=43;
+
+
+    doc.setFillColor(255,240,245);
+
+    doc.roundedRect(
+      15,
+      y,
+      180,
+      62,
+      3,
+      3,
+      "F"
+    );
+
+
+    doc.setTextColor(35,31,32);
+    doc.setFont("helvetica","bold");
+    doc.setFontSize(10);
+
+    doc.text("Participante",20,y+9);
+    doc.text("Correo",20,y+21);
+    doc.text("Curso",20,y+33);
+    doc.text("Evidencia",20,y+45);
+    doc.text("Fecha",20,y+57);
+
+    doc.setFont("helvetica","normal");
+
+
+    doc.text(
+      doc.splitTextToSize(
+        firstUpper(value("nombres")+" "+value("apellidos")),
+        135
+      ),
+      52,
+      y+9
+    );
+
+
+    doc.text(
+      doc.splitTextToSize(
+        value("correo"),
+        135
+      ),
+      52,
+      y+21
+    );
+
+
+    doc.text(
+      doc.splitTextToSize(
+        firstUpper(value("curso")),
+        135
+      ),
+      52,
+      y+33
+    );
+
+
+    doc.text(
+      doc.splitTextToSize(
+        "Rediseño de una microexperiencia activa para una clase SISE",
+        135
+      ),
+      52,
+      y+45
+    );
+
+
+    doc.text(
+      new Date().toLocaleDateString("es-PE"),
+      52,
+      y+57
+    );
+
+
+    y+=72;
+
+
+    y=addSectionTitle(
+      doc,
+      "1. PUNTO DE PARTIDA",
+      y
+    );
+
+    y=addQuestionAnswer(doc,"Segmento o situación de clase",value("segmento"),y,pageRef,title,subtitle);
+    y=addQuestionAnswer(doc,"Duración total prevista",value("duracion"),y,pageRef,title,subtitle);
+    y=addQuestionAnswer(doc,"Modalidad",value("modalidad"),y,pageRef,title,subtitle);
+    y=addQuestionAnswer(doc,"Necesidad o barrera prioritaria",value("necesidad"),y,pageRef,title,subtitle);
+    y=addQuestionAnswer(doc,"Insight que orienta el rediseño",value("insight"),y,pageRef,title,subtitle);
+    y=addQuestionAnswer(doc,"Resultado o desempeño observable",value("resultado"),y,pageRef,title,subtitle);
+
+
+    y=addSectionTitle(
+      doc,
+      "2. PREPARACIÓN Y ACTIVACIÓN · FLIPPED LEARNING",
+      y
+    );
+
+    y=addQuestionAnswer(doc,"Microcontenido previo y acción autónoma",value("microcontenido"),y,pageRef,title,subtitle);
+    y=addQuestionAnswer(doc,"Recuperación al iniciar",value("recuperacion"),y,pageRef,title,subtitle);
+
+
+    y=addSectionTitle(
+      doc,
+      "3. RETO AUTÉNTICO · ABP",
+      y
+    );
+
+    y=addQuestionAnswer(doc,"Situación problemática o reto auténtico",value("reto"),y,pageRef,title,subtitle);
+    y=addQuestionAnswer(doc,"Decisión o producto esperado",value("decision"),y,pageRef,title,subtitle);
+
+
+    y=addSectionTitle(
+      doc,
+      "4. INTERACCIÓN CON PROPÓSITO · APRENDIZAJE COLABORATIVO",
+      y
+    );
+
+    y=addQuestionAnswer(doc,"Propósito compartido",value("propositoColab"),y,pageRef,title,subtitle);
+    y=addQuestionAnswer(doc,"Responsabilidades e interdependencia",value("rolesInterdependencia"),y,pageRef,title,subtitle);
+    y=addQuestionAnswer(doc,"Producto colaborativo",value("productoColab"),y,pageRef,title,subtitle);
+    y=addQuestionAnswer(doc,"Tiempo e instrucción clave",value("tiempoColab"),y,pageRef,title,subtitle);
+
+
+    y=addSectionTitle(
+      doc,
+      "5. HERRAMIENTA, EVIDENCIA, FEEDBACK Y TRANSFERENCIA",
+      y
+    );
+
+    y=addQuestionAnswer(doc,"Herramienta o recurso y función pedagógica",value("herramienta"),y,pageRef,title,subtitle);
+    y=addQuestionAnswer(doc,"Evidencia observable del aprendizaje",value("evidencia"),y,pageRef,title,subtitle);
+    y=addQuestionAnswer(doc,"Feedback y acción posterior",value("feedback"),y,pageRef,title,subtitle);
+    y=addQuestionAnswer(doc,"Transferencia o cierre",value("transferencia"),y,pageRef,title,subtitle);
+    y=addQuestionAnswer(doc,"Distribución temporal de la microexperiencia",value("distribucionTiempo"),y,pageRef,title,subtitle);
+
+
+    y=addSectionTitle(
+      doc,
+      "6. MAPA DE TRAZABILIDAD",
+      y
+    );
+
+    y=addTraceability(
+      doc,
+      y,
+      pageRef,
+      title,
+      subtitle
+    );
+
+
+    y=addSectionTitle(
+      doc,
+      "7. REVISIÓN DE COHERENCIA",
+      y
+    );
+
+    y=addCoherence(
+      doc,
+      coherenceValues(),
+      y,
+      pageRef,
+      title,
+      subtitle
+    );
+
+
+    y=addSectionTitle(
+      doc,
+      "8. REFLEXIÓN PEDAGÓGICA",
+      y
+    );
+
+    y=addQuestionAnswer(
+      doc,
+      "¿Por qué esta microexperiencia genera una actuación más activa y transferible que el segmento original?",
+      value("reflexion"),
+      y,
+      pageRef,
+      title,
+      subtitle
+    );
+
+
+    y=ensureSpace(
+      doc,
+      y,
+      34,
+      pageRef,
+      title,
+      subtitle
+    );
+
+
+    doc.setFillColor(35,31,32);
+
+    doc.roundedRect(
+      15,
+      y,
+      180,
+      28,
+      3,
+      3,
+      "F"
+    );
+
+
+    doc.setFont("helvetica","bold");
+    doc.setFontSize(9.5);
+    doc.setTextColor(255,255,255);
+
+    doc.text(
+      "ARCHIVO PARA ENTREGA",
+      20,
+      y+8
+    );
+
+
+    doc.setFont("helvetica","normal");
+    doc.setFontSize(8.8);
+    doc.setTextColor(255,210,223);
+
+
+    var noteLines=doc.splitTextToSize(
+      "Sube este PDF en esta misma sección de tarea para ser evaluado como proyecto final. Verifica que el archivo se haya descargado correctamente antes de realizar la entrega.",
+      165
+    );
+
+
+    doc.text(
+      noteLines,
+      20,
+      y+15
+    );
+
+
+    pdfAddFooter(
+      doc,
+      pageRef.value
+    );
+
+
+    var safeName=(
+      value("apellidos")+"_"+
+      value("nombres")+"_Proyecto_Final_Microexperiencia_Activa_SISE"
+    )
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g,"")
+      .replace(/[^a-zA-Z0-9_-]+/g,"_");
+
+
+    doc.save(
+      safeName+".pdf"
+    );
+
+
+    document.getElementById("uploadAlert")
+      .classList.add("show");
+
+
+    setTimeout(function(){
+      var alertBox=document.getElementById("uploadAlert");
+
+      if(alertBox){
+        alertBox.scrollIntoView({
+          behavior:"smooth",
+          block:"center"
+        });
+      }
+    },100);
+  };
+
+})();
+</script>
+
+</body>
+</html>
